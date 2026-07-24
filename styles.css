@@ -2383,6 +2383,52 @@ body.theme-black {
   margin-left: auto;
   margin-right: auto;
 }
+/* Progress Step Indicator Bar */
+.checkout-steps-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.4;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.step-item.active {
+  opacity: 1;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-gray-medium);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.step-item.active .step-num {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+.step-line {
+  height: 2px;
+  width: 40px;
+  background: var(--color-gray-border);
+}
+.step-line.active {
+  background: var(--color-black);
+}
+
 .checkout-heading {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
@@ -2406,8 +2452,10 @@ body.theme-black {
   perspective: 1000px;
 }
 .credit-card-3d {
-  width: 350px;
-  height: 210px;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 1.586;
+  height: auto;
   position: relative;
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2849,46 +2897,64 @@ body.theme-black {
 /* Responsive checkout */
 @media (max-width: 991px) {
   .checkout-main-container {
-    padding: 2rem 2rem;
-    max-width: 600px;
+    padding: 2rem 1.5rem;
+    max-width: 580px;
     margin-left: auto;
     margin-right: auto;
   }
   .checkout-heading {
     text-align: center;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    margin-bottom: 2rem;
   }
   .checkout-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
   .checkout-summary-panel {
     position: static;
+    padding: 2rem 1.5rem;
   }
 }
 
 @media (max-width: 576px) {
   .checkout-main-container {
-    padding: 2rem 1rem;
+    padding: 1.5rem 1rem;
   }
-  .input-field.half-width,
-  .input-field.third-width,
-  .input-field.full-width {
-    grid-column: span 6;
+  .checkout-steps-bar {
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .step-item {
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+  }
+  .step-line {
+    width: 20px;
+  }
+  .card-preview-section {
+    margin-bottom: 2rem;
   }
   .credit-card-3d {
-    width: 290px;
-    height: 175px;
+    max-width: 310px;
+    border-radius: 16px;
   }
   .card-face {
-    padding: 1.2rem;
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
   }
   .card-number-display {
-    font-size: 1.25rem;
+    font-size: clamp(0.95rem, 4.2vw, 1.2rem);
     letter-spacing: 1px;
-    margin: 1rem 0;
+    margin: 0.6rem 0;
   }
   .card-brand-logo {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
   .card-chip-icon {
     width: 24px;
@@ -2901,11 +2967,65 @@ body.theme-black {
     font-size: 0.55rem;
   }
   .form-section {
-    padding: 1.2rem;
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+  }
+  .form-section-title {
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+  .form-inputs-group {
+    gap: 1rem;
+  }
+  .input-field input {
+    font-size: 0.95rem;
+    padding: 1.1rem 1rem 0.5rem 1rem;
+  }
+  .input-field label {
+    left: 1rem;
+    font-size: 0.9rem;
+  }
+  .input-field input:focus + label, .input-field input:not(:placeholder-shown) + label {
+    top: 22%;
+    font-size: 0.7rem;
+  }
+  .checkout-summary-panel {
+    padding: 1.5rem 1.2rem;
+    border-radius: 18px;
+  }
+  .summary-title {
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+  .checkout-summary-item {
+    gap: 0.8rem;
+  }
+  .summary-item-img {
+    width: 50px;
+    height: 50px;
+  }
+  .summary-item-title {
+    font-size: 0.85rem;
+  }
+  .summary-item-price {
+    font-size: 0.9rem;
+  }
+  .promo-code-container {
+    gap: 0.5rem;
+  }
+  .promo-input {
+    padding: 0 0.8rem;
+    font-size: 0.85rem;
+  }
+  .promo-btn {
+    padding: 0 1rem;
+    font-size: 0.85rem;
+    height: 44px;
   }
   .success-card {
-    padding: 2rem 1.5rem;
+    padding: 2rem 1.25rem;
     margin: auto;
+    border-radius: 20px;
   }
   .checkout-page-body #header .header-actions button {
     font-size: 0;
