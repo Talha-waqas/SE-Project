@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velocity™ | Premium Futuristic Sports Sneakers & Joggers</title>
+  <meta name="description"
+    content="Experience speed, power, and athletic performance with Velocity™ sports footwear. Premium designs built for peak human output.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <!-- Custom scroll progress bar -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Preloader Screen -->
+  <div id="preloader">
+    <div class="loader-logo">VELOCITY<span>™</span></div>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-follower" id="customCursorFollower"></div>
+
+  <!-- Header -->
+  <header id="header">
+    <a href="#" class="logo">VELOCITY<span>.</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link">Home</a></li>
+      <li><a href="#arrivals" class="nav-link">New Arrivals</a></li>
+      <li><a href="#tech" class="nav-link">Technology</a></li>
+      <li><a href="#sport" class="nav-link">Shop by Sport</a></li>
+      <li><a href="#limited" class="nav-link">V-Max Fusion</a></li>
+    </ul>
+
+    <div class="header-actions">
+      <button class="header-action-btn" title="Search"><i data-lucide="search"></i></button>
+      <button class="header-action-btn" title="Wishlist">
+        <i data-lucide="heart"></i>
+      </button>
+      <button class="header-action-btn" title="Cart" id="cartBtn">
+        <i data-lucide="shopping-cart"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <button class="header-action-btn" title="Account"><i data-lucide="user"></i></button>
+      <button class="btn-cta" onclick="location.href='#arrivals'">Shop Now <i data-lucide="arrow-up-right"></i></button>
+      <button class="menu-toggle" id="menuToggle"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <button class="mobile-nav-close" id="mobileClose"><i data-lucide="x"
+        style="width: 32px; height: 32px;"></i></button>
+    <ul class="mobile-nav-links">
+      <li><a href="#hero" onclick="toggleMobileMenu()">Home</a></li>
+      <li><a href="#arrivals" onclick="toggleMobileMenu()">New Arrivals</a></li>
+      <li><a href="#tech" onclick="toggleMobileMenu()">Technology</a></li>
+      <li><a href="#sport" onclick="toggleMobileMenu()">Shop by Sport</a></li>
+      <li><a href="#limited" onclick="toggleMobileMenu()">V-Max Fusion</a></li>
+      <li class="mobile-drawer-action"><a href="#" onclick="toggleMobileMenu()"><i data-lucide="search"
+            style="display:inline-block; vertical-align:middle; width:24px; height:24px; margin-right:10px;"></i>Search</a>
+      </li>
+      <li class="mobile-drawer-action"><a href="#" onclick="toggleMobileMenu()"><i data-lucide="heart"
+            style="display:inline-block; vertical-align:middle; width:24px; height:24px; margin-right:10px;"></i>Wishlist</a>
+      </li>
+      <li class="mobile-drawer-action"><a href="#" onclick="toggleMobileMenu()"><i data-lucide="user"
+            style="display:inline-block; vertical-align:middle; width:24px; height:24px; margin-right:10px;"></i>Account</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-lines"></div>
+    <div class="hero-bg-glow"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-subtitle">High Performance Gear</span>
+        <h1 class="hero-title">
+          <span>Unleash</span>
+          <span class="text-outline">Your</span>
+          <span class="text-gradient">Speed</span>
+        </h1>
+        <p class="hero-desc">
+          Engineered for the absolute elite. Velocity™ sneakers fuse cybernetic aesthetics with reactive cushioning to
+          propel you forward.
+        </p>
+        <div class="hero-cta-group">
+          <button class="btn-primary" onclick="location.href='#arrivals'">Shop Men <i
+              data-lucide="chevron-right"></i></button>
+          <button class="btn-secondary" onclick="location.href='#arrivals'">Shop Women</button>
+        </div>
+      </div>
+
+      <div class="hero-image-container">
+        <div class="hero-shoe-glow-backplate"></div>
+        <img src="assets/hero_sneaker.png" alt="Velocity V-Max Sneaker" class="hero-shoe-img">
+        <div class="hero-badge">
+          <div class="badge-circle">
+            <i data-lucide="zap" style="width: 24px; height: 24px;"></i>
+          </div>
+          <div class="badge-info">
+            <h4>Ultra Lightweight</h4>
+            <p>180 grams | 78% Energy Return</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Bar / Ticker -->
+  <div class="feature-ticker">
+    <div class="ticker-wrap">
+      <div class="ticker-items">
+        <div class="ticker-item"><i data-lucide="truck"></i> Free Worldwide Shipping</div>
+        <div class="ticker-item"><i data-lucide="refresh-cw"></i> 30-Day Easy Returns</div>
+        <div class="ticker-item"><i data-lucide="activity"></i> Lifetime Cushioning Comfort</div>
+        <div class="ticker-item"><i data-lucide="shield-check"></i> 2-Year Official Warranty</div>
+        <div class="ticker-item"><i data-lucide="sparkles"></i> 100% Sustainable Bio-Foam</div>
+      </div>
+      <!-- Duplicate for seamless scroll -->
+      <div class="ticker-items">
+        <div class="ticker-item"><i data-lucide="truck"></i> Free Worldwide Shipping</div>
+        <div class="ticker-item"><i data-lucide="refresh-cw"></i> 30-Day Easy Returns</div>
+        <div class="ticker-item"><i data-lucide="activity"></i> Lifetime Cushioning Comfort</div>
+        <div class="ticker-item"><i data-lucide="shield-check"></i> 2-Year Official Warranty</div>
+        <div class="ticker-item"><i data-lucide="sparkles"></i> 100% Sustainable Bio-Foam</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Arrivals -->
+  <section id="arrivals" class="arrivals">
+    <div class="arrivals-filter-bar">
+      <div class="section-header" style="margin-bottom: 0;">
+        <span class="section-tag">Fresh Drop</span>
+        <h2 class="section-title">New Arrivals</h2>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All Footwear</button>
+        <button class="filter-btn" onclick="filterProducts('running', this)">Running</button>
+        <button class="filter-btn" onclick="filterProducts('training', this)">Training</button>
+        <button class="filter-btn" onclick="filterProducts('lifestyle', this)">Lifestyle</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Product 1 -->
+      <div class="product-card" data-category="running">
+        <span class="product-card-badge">Bestseller</span>
+        <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart"
+            style="width: 18px; height: 18px;"></i></button>
+        <div class="product-img-wrapper">
+          <img src="assets/sneaker_2.png" alt="Aero Swift Runner">
+        </div>
+        <div class="product-details">
+          <span class="product-category">Running / Performance</span>
+          <a href="javascript:void(0)" class="product-title"
+            onclick="openQuickView('Aero Swift Pro', '$189.00', 'assets/sneaker_2.png', 'Engineered with responsive aero-mesh and dynamic shock-absorbing heels. Perfect for breaking long-distance records.')">Aero
+            Swift Pro</a>
+          <div class="product-meta-row">
+            <span class="product-price">$189.00</span>
+            <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-category="training">
+        <span class="product-card-badge neon">New</span>
+        <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart"
+            style="width: 18px; height: 18px;"></i></button>
+        <div class="product-img-wrapper">
+          <img src="assets/sneaker_1.png" alt="Pulse X Trainer">
+        </div>
+        <div class="product-details">
+          <span class="product-category">Gym / CrossFit</span>
+          <a href="javascript:void(0)" class="product-title"
+            onclick="openQuickView('Pulse X Trainer', '$159.00', 'assets/sneaker_1.png', 'Features ultra-grip soles and a wide platform foundation for stability during heavy lifts.')">Pulse
+            X Trainer</a>
+          <div class="product-meta-row">
+            <span class="product-price">$159.00</span>
+            <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-category="lifestyle">
+        <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart"
+            style="width: 18px; height: 18px;"></i></button>
+        <div class="product-img-wrapper">
+          <img src="assets/hero_sneaker.png" alt="Urban Grid Jogger">
+        </div>
+        <div class="product-details">
+          <span class="product-category">Lifestyle / Streetwear</span>
+          <a href="javascript:void(0)" class="product-title"
+            onclick="openQuickView('Urban Grid Jogger', '$145.00', 'assets/hero_sneaker.png', 'A hybrid sneaker combining premium suede overlays with futuristic comfort. Designed for urban exploration.')">Urban
+            Grid Jogger</a>
+          <div class="product-meta-row">
+            <span class="product-price">$145.00</span>
+            <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Collection -->
+  <section class="featured-collection">
+    <div class="editorial-grid">
+      <div class="editorial-images">
+        <div class="editorial-img-large">
+          <img src="assets/sneaker_1.png" alt="Lifestyle Sneaker Showcase">
+        </div>
+        <div class="editorial-img-small">
+          <img src="assets/sneaker_2.png" alt="Lifestyle Running Detail">
+        </div>
+      </div>
+
+      <div class="editorial-text">
+        <span class="editorial-badge">Exclusive Editorial</span>
+        <h2 class="editorial-title">Fusing Cybernetics With Human Motion.</h2>
+        <p class="editorial-desc">
+          We believe shoes should be an extension of your muscle fibers. By combining responsive bio-foams with
+          generative structure designs, we offer unmatched propulsion and deceleration.
+        </p>
+        <button class="btn-primary" onclick="location.href='#arrivals'">Explore Lookbook <i
+            data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Section -->
+  <section id="tech" class="tech-section">
+    <div class="section-header">
+      <span class="section-tag">Innovation Inside</span>
+      <h2 class="section-title">The Velocity Spec-Sheet</h2>
+    </div>
+
+    <div class="tech-container">
+      <div class="tech-visual-container">
+        <img src="assets/hero_sneaker.png" alt="Sneaker Schematic" id="techShoeImg">
+        <div class="tech-hotspot hotspot-1" onclick="activateTechCard(0)" title="Breathing Knit Mesh"></div>
+        <div class="tech-hotspot hotspot-2" onclick="activateTechCard(1)" title="Reactive Propulsion Cushion"></div>
+        <div class="tech-hotspot hotspot-3" onclick="activateTechCard(2)" title="Multi-Directional Rubber Grip"></div>
+      </div>
+
+      <div class="tech-cards">
+        <div class="tech-card active" onclick="activateTechCard(0)">
+          <div class="tech-card-header">
+            <h3>Cyber-Knit Upper</h3>
+            <i data-lucide="wind" class="tech-icon"></i>
+          </div>
+          <p>Micro-engineered warp knit delivers zone-specific ventilation and locked-in midfoot reinforcement,
+            eliminating friction overlays.</p>
+        </div>
+
+        <div class="tech-card" onclick="activateTechCard(1)">
+          <div class="tech-card-header">
+            <h3>Dynamo Impulse Foam</h3>
+            <i data-lucide="zap" class="tech-icon"></i>
+          </div>
+          <p>A gas-infused supercritical foam midsole that provides up to 82% energy return, softening landings while
+            launching your next stride.</p>
+        </div>
+
+        <div class="tech-card" onclick="activateTechCard(2)">
+          <div class="tech-card-header">
+            <h3>V-Grip Outsole</h3>
+            <i data-lucide="shield" class="tech-icon"></i>
+          </div>
+          <p>Specially mapped geometric rubber lugs anchor securely on wet, rugged, or slippery urban asphalt for total
+            control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop By Sport -->
+  <section id="sport">
+    <div class="section-header">
+      <span class="section-tag">Perform Anywhere</span>
+      <h2 class="section-title">Choose Your Sport</h2>
+    </div>
+
+    <div class="sport-grid">
+      <a href="#arrivals" class="sport-card">
+        <div class="sport-bg-img"
+          style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('assets/sneaker_1.png');">
+        </div>
+        <div class="sport-overlay"></div>
+        <h3 class="sport-title">Track & Run</h3>
+        <span class="sport-link">Explore <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></span>
+      </a>
+
+      <a href="#arrivals" class="sport-card">
+        <div class="sport-bg-img"
+          style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('assets/sneaker_2.png');">
+        </div>
+        <div class="sport-overlay"></div>
+        <h3 class="sport-title">Fitness & Gym</h3>
+        <span class="sport-link">Explore <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></span>
+      </a>
+
+      <a href="#arrivals" class="sport-card">
+        <div class="sport-bg-img"
+          style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('assets/hero_sneaker.png');">
+        </div>
+        <div class="sport-overlay"></div>
+        <h3 class="sport-title">Athletic Walk</h3>
+        <span class="sport-link">Explore <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></span>
+      </a>
+
+      <a href="#arrivals" class="sport-card">
+        <div class="sport-bg-img"
+          style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('assets/sneaker_1.png');">
+        </div>
+        <div class="sport-overlay"></div>
+        <h3 class="sport-title">Street Style</h3>
+        <span class="sport-link">Explore <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Bestsellers Slider -->
+  <section class="bestsellers">
+    <div class="arrivals-filter-bar">
+      <div class="section-header" style="margin-bottom: 0;">
+        <span class="section-tag">Popular Now</span>
+        <h2 class="section-title">Velocity Bestsellers</h2>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-arrow" id="slidePrev"><i data-lucide="arrow-left"></i></button>
+        <button class="slider-arrow" id="slideNext"><i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="slider-container" id="sliderContainer">
+      <div class="slider-item">
+        <div class="product-card">
+          <span class="product-card-badge">Top Rated</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart"
+              style="width: 18px; height: 18px;"></i></button>
+          <div class="product-img-wrapper">
+            <img src="assets/sneaker_1.png" alt="V-Apex 01">
+          </div>
+          <div class="product-details">
+            <span class="product-category">Road Run</span>
+            <a href="javascript:void(0)" class="product-title"
+              onclick="openQuickView('V-Apex 01', '$210.00', 'assets/sneaker_1.png', 'Carbon fiber-plated speed shoe built for road race dominance.')">V-Apex
+              01</a>
+            <div class="product-meta-row">
+              <span class="product-price">$210.00</span>
+              <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <div class="product-card">
+          <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart"
+              style="width: 18px; height: 18px;"></i></button>
+          <div class="product-img-wrapper">
+            <img src="assets/sneaker_2.png" alt="Volt Cloud-Cruiser">
+          </div>
+          <div class="product-details">
+            <span class="product-category">Recovery / Jogging</span>
+            <a href="javascript:void(0)" class="product-title"
+              onclick="openQuickView('Volt Cloud-Cruiser', '$175.00', 'assets/sneaker_2.png', 'Maximum cushion recovery trainer for daily jogging without joint strain.')">Volt
+              Cloud-Cruiser</a>
+            <div class="product-meta-row">
+              <span class="product-price">$175.00</span>
+              <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <div class="product-card">
+          <span class="product-card-badge">Carbon-Plated</span>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart"
+              style="width: 18px; height: 18px;"></i></button>
+          <div class="product-img-wrapper">
+            <img src="assets/hero_sneaker.png" alt="Phantom Trail">
+          </div>
+          <div class="product-details">
+            <span class="product-category">Trail Running</span>
+            <a href="javascript:void(0)" class="product-title"
+              onclick="openQuickView('Phantom Trail', '$195.00', 'assets/hero_sneaker.png', 'Waterproof trail specialist featuring multi-depth lug outsole and ballistic mesh.')">Phantom
+              Trail</a>
+            <div class="product-meta-row">
+              <span class="product-price">$195.00</span>
+              <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section class="video-section">
+    <!-- Using a beautiful premium dark abstract gradient style with speed lines to represent cinematic action -->
+    <div class="video-bg"
+      style="width: 100%; height: 100%; background: linear-gradient(135deg, #111111 0%, #252525 100%); display: flex; justify-content: center; align-items: center; position: absolute; top:0; left:0;">
+      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gridGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#ccff00" stop-opacity="0.1" />
+          </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#gridGrad)" />
+        <!-- Floating abstract vector circles -->
+        <circle cx="20%" cy="30%" r="150" fill="rgba(0, 245, 255, 0.08)" filter="blur(40px)" />
+        <circle cx="80%" cy="70%" r="200" fill="rgba(204, 255, 0, 0.08)" filter="blur(40px)" />
+      </svg>
+    </div>
+    <div class="video-overlay">
+      <h2 class="video-text">
+        <span>FEEL THE ACCELERATION.</span>
+        <span>BREAK ALL PRs.</span>
+      </h2>
+      <button class="btn-primary video-btn" onclick="location.href='#arrivals'">Watch Campaign Video <i
+          data-lucide="play" style="fill: currentColor; width: 16px; height: 16px;"></i></button>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section>
+    <div class="section-header">
+      <span class="section-tag">Superior Design</span>
+      <h2 class="section-title">Engineered For Athletes</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i data-lucide="feather" style="width: 28px; height: 28px;"></i></div>
+        <h3 class="why-title">Zero Weight Sensation</h3>
+        <p class="why-desc">We strip away all unnecessary polymers, creating an ultralight shell that makes gravity feel
+          like an option.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon"><i data-lucide="shield-check" style="width: 28px; height: 28px;"></i></div>
+        <h3 class="why-title">Anti-Pronation Tech</h3>
+        <p class="why-desc">Integrated medial posts align your gait cycle, lowering impact fatigue on knees, hips, and
+          ankles.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon"><i data-lucide="leaf" style="width: 28px; height: 28px;"></i></div>
+        <h3 class="why-title">Eco-Forward Carbon Footprint</h3>
+        <p class="why-desc">Using 85% ocean-recycled yarns and natural algae-derived bio-soles to preserve our outdoor
+          playgrounds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Slider -->
+  <section class="testimonials-section">
+    <div class="section-header" style="text-align: center;">
+      <span class="section-tag">Global Elite</span>
+      <h2 class="section-title">Tested by the Best</h2>
+    </div>
+
+    <div class="testimonials-container">
+      <div class="testimonial-card-wrap">
+        <div class="testimonial-card active" data-index="0">
+          <div>
+            <div class="testimonial-stars">
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+            </div>
+            <p class="testimonial-text">"Velocity shoes completely changed my sprint timings. The energy response under
+              the forefoot is unlike any carbon plate runner I've ever experienced."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">AM</div>
+            <div>
+              <h4 class="author-name">Alex Maclure</h4>
+              <p class="author-title">Pro Sprint Coach & Verified Runner</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card" data-index="1">
+          <div>
+            <div class="testimonial-stars">
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+              <i data-lucide="star" style="fill: #ffb700; width: 18px;"></i>
+            </div>
+            <p class="testimonial-text">"I use the Pulse X Trainers for heavy lifting and fast box jumps. Exceptional
+              side-to-side stability and very breathable mesh upper."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">SK</div>
+            <div>
+              <h4 class="author-name">Sarah Jenkins</h4>
+              <p class="author-title">CrossFit Competitor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-dots">
+        <div class="testimonial-dot active" onclick="setTestimonial(0)"></div>
+        <div class="testimonial-dot" onclick="setTestimonial(1)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limited Edition Dark Premium Section -->
+  <section id="limited" class="limited-edition">
+    <div class="limited-grid">
+      <div class="limited-content">
+        <span class="section-tag" style="color: var(--color-accent-green);">Exclusive Launch</span>
+        <h2 class="section-title"
+          style="color: var(--color-white); font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 1.5rem;">V-Max Fusion
+        </h2>
+        <p class="hero-desc" style="color: var(--color-gray-medium); margin-bottom: 2.5rem;">
+          Only 500 numbered pairs worldwide. Made of a futuristic transparent monofilament fiber and double
+          carbon-density plates.
+        </p>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-container">
+          <div class="countdown-box">
+            <span class="countdown-val" id="days">00</span>
+            <span class="countdown-unit">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-val" id="hours">00</span>
+            <span class="countdown-unit">Hrs</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-val" id="minutes">00</span>
+            <span class="countdown-unit">Mins</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-val" id="seconds">00</span>
+            <span class="countdown-unit">Secs</span>
+          </div>
+        </div>
+
+        <button class="btn-primary limited-btn"
+          onclick="alert('Congratulations! You have pre-booked the Velocity V-Max Fusion!')">Pre-Order Now <i
+            data-lucide="zap" style="width: 16px; height: 16px;"></i></button>
+      </div>
+
+      <div class="limited-image">
+        <div class="limited-glow"></div>
+        <img src="assets/hero_sneaker.png" alt="Limited Launch V-Max">
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Grid -->
+  <section>
+    <div class="section-header">
+      <span class="section-tag">#VelocityGear</span>
+      <h2 class="section-title">Community Highlights</h2>
+    </div>
+
+    <div class="instagram-grid">
+      <div class="instagram-item">
+        <img src="assets/sneaker_1.png" alt="User Post 1">
+        <div class="instagram-overlay"><i data-lucide="instagram"></i></div>
+      </div>
+      <div class="instagram-item">
+        <img src="assets/sneaker_2.png" alt="User Post 2">
+        <div class="instagram-overlay"><i data-lucide="instagram"></i></div>
+      </div>
+      <div class="instagram-item">
+        <img src="assets/hero_sneaker.png" alt="User Post 3">
+        <div class="instagram-overlay"><i data-lucide="instagram"></i></div>
+      </div>
+      <div class="instagram-item">
+        <img src="assets/sneaker_1.png" alt="User Post 4">
+        <div class="instagram-overlay"><i data-lucide="instagram"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="newsletter-container">
+      <h2 class="section-title" style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1rem;">Stay Fast. Get Updates.
+      </h2>
+      <p style="color: var(--color-gray-medium);">Subscribe for release reminders, technical blogs, and exclusive
+        members-only drop access.</p>
+
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to newsletter!');">
+        <input type="email" placeholder="Enter your athletic profile email" class="newsletter-input" required>
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#" class="footer-logo">VELOCITY<span>™</span></a>
+        <p class="footer-desc">Fusing elite kinetics, generative architecture, and high-energy street styles into the
+          future of sports performance.</p>
+        <div class="footer-socials">
+          <a class="footer-social-btn"><i data-lucide="twitter"></i></a>
+          <a class="footer-social-btn"><i data-lucide="instagram"></i></a>
+          <a class="footer-social-btn"><i data-lucide="youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collection</h4>
+        <ul class="footer-links">
+          <li><a href="#arrivals">New Arrivals</a></li>
+          <li><a href="#sport">Running Shoes</a></li>
+          <li><a href="#sport">Training Shoes</a></li>
+          <li><a href="#sport">Street Wear</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Velocity Club</h4>
+        <ul class="footer-links">
+          <li><a href="#">Join Club</a></li>
+          <li><a href="#">Member Rewards</a></li>
+          <li><a href="#">Virtual Coaching</a></li>
+          <li><a href="#">Brand Story</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Shipping FAQ</a></li>
+          <li><a href="#">Size Chart</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Velocity Inc. All rights reserved. Designed And Developed by TW Developers.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="quickview-modal" id="quickViewModal">
+    <div class="quickview-content">
+      <button class="quickview-close" onclick="closeQuickView()"><i data-lucide="x"
+          style="width: 28px; height: 28px;"></i></button>
+      <div class="quickview-gallery">
+        <img src="" alt="Sneaker Image" id="quickViewImg">
+      </div>
+      <div class="quickview-info">
+        <h2 class="quickview-title" id="quickViewTitle">Sneaker Title</h2>
+        <span class="quickview-price" id="quickViewPrice">$180.00</span>
+        <p class="quickview-desc" id="quickViewDesc">Detailed description here.</p>
+
+        <div class="size-selector">
+          <span class="size-title">Select US Men Size</span>
+          <div class="size-options">
+            <button class="size-btn" onclick="selectSize(this)">8</button>
+            <button class="size-btn active" onclick="selectSize(this)">9</button>
+            <button class="size-btn" onclick="selectSize(this)">10</button>
+            <button class="size-btn" onclick="selectSize(this)">11</button>
+          </div>
+        </div>
+
+        <div class="quickview-actions" style="margin-top: auto; display: flex; gap: 1rem; width: 100%;">
+          <button class="btn-primary" onclick="addToCart(); closeQuickView();" style="flex: 1; justify-content: center; padding: 1rem 1.5rem;">Add To Cart <i data-lucide="shopping-bag" style="margin-left: 10px;"></i></button>
+          <a href="product.html" class="btn-secondary" style="flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 1rem 1.5rem;">View Details <i data-lucide="arrow-right" style="margin-left: 10px;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar Drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your bag (<span id="cartCountTotal">0</span>)</h3>
+      <button class="cart-close" id="cartCloseBtn"><i data-lucide="x" style="width: 24px; height: 24px;"></i></button>
+    </div>
+    
+    <div class="cart-items-list" id="cartItemsList">
+      <div class="cart-empty-state">
+        <i data-lucide="shopping-bag" style="width: 48px; height: 48px; stroke-width: 1.5; color: var(--color-gray-medium); margin-bottom: 1rem;"></i>
+        <p>Your bag is currently empty.</p>
+        <button class="btn-primary" style="margin-top: 1.5rem; padding: 0.8rem 1.8rem;" onclick="closeCart();">Continue Shopping</button>
+      </div>
+    </div>
+    
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <div class="cart-summary-row" style="font-size: 0.9rem; color: var(--color-gray-medium); border: none; padding-top: 0; margin-bottom: 1.5rem;">
+        <span>Shipping</span>
+        <span>FREE</span>
+      </div>
+      <button class="btn-primary cart-checkout-btn" onclick="location.href='checkout.html'" style="width: 100%; justify-content: center;">Proceed to Checkout <i data-lucide="credit-card" style="margin-left: 10px;"></i></button>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
