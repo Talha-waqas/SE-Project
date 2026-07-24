@@ -2608,6 +2608,11 @@ body.theme-black {
   border-radius: 20px;
   padding: 2.5rem;
   margin-bottom: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  transition: var(--transition-smooth);
+}
+.form-section:hover {
+  border-color: var(--color-gray-medium);
 }
 .form-section-title {
   font-family: var(--font-display);
@@ -2617,7 +2622,13 @@ body.theme-black {
   margin-bottom: 2rem;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+.form-section-title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-black);
+}
 }
 .form-inputs-group {
   display: grid;
