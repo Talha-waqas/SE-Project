@@ -4,71 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Velocity™ | Secure Checkout</title>
-  <meta name="description" content="Securely complete your Velocity purchase. Enter shipping and payment details on our encrypted gateway.">
+  <meta name="description" content="Complete your Velocity footwear order with server-verified pricing and inventory checks.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="checkout-page-body">
+  <a href="#main" class="skip-link visually-hidden">Skip to checkout form</a>
 
-  <!-- Custom scroll progress bar -->
-  <div class="scroll-progress-container">
+  <div class="scroll-progress-container" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgress"></div>
   </div>
 
-  <!-- Preloader Screen -->
-  <div id="preloader">
+  <div id="preloader" aria-hidden="true">
     <div class="loader-logo">VELOCITY<span>™</span></div>
     <div class="loader-bar">
       <div class="loader-progress"></div>
     </div>
   </div>
 
-  <!-- Custom Cursor Elements -->
-  <div class="custom-cursor" id="customCursor"></div>
-  <div class="custom-cursor-follower" id="customCursorFollower"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+  <div class="custom-cursor-follower" id="customCursorFollower" aria-hidden="true"></div>
 
-  <!-- Header -->
   <header id="header">
     <a href="index.html" class="logo">VELOCITY<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html#hero" class="nav-link">Home</a></li>
-      <li><a href="index.html#arrivals" class="nav-link">New Arrivals</a></li>
-      <li><a href="index.html#tech" class="nav-link">Technology</a></li>
-      <li><a href="index.html#sport" class="nav-link">Shop by Sport</a></li>
-    </ul>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html#hero" class="nav-link">Home</a></li>
+        <li><a href="index.html#arrivals" class="nav-link">New Arrivals</a></li>
+        <li><a href="index.html#tech" class="nav-link">Technology</a></li>
+        <li><a href="index.html#sport" class="nav-link">Shop by Sport</a></li>
+      </ul>
+    </nav>
     <div class="header-actions">
-      <button class="header-action-btn" title="Back to Shop" onclick="location.href='index.html#arrivals'"><i data-lucide="arrow-left"></i> Keep Shopping</button>
+      <a href="index.html#arrivals" class="header-action-btn keep-shopping-link" title="Back to Shop">
+        <i data-lucide="arrow-left"></i> <span>Keep Shopping</span>
+      </a>
     </div>
   </header>
 
-  <!-- Checkout Layout -->
-  <main class="checkout-main-container">
-    <div class="checkout-steps-bar">
+  <main id="main" tabindex="-1" class="checkout-main-container">
+    <div class="checkout-steps-bar" aria-label="Checkout progress">
       <div class="step-item active"><span class="step-num">1</span> <span class="step-label">Shipping</span></div>
       <div class="step-line active"></div>
       <div class="step-item active"><span class="step-num">2</span> <span class="step-label">Payment</span></div>
-      <div class="step-line"></div>
-      <div class="step-item"><span class="step-num">3</span> <span class="step-label">Complete</span></div>
+      <div class="step-line" id="stepCompleteLine"></div>
+      <div class="step-item" id="stepCompleteItem"><span class="step-num">3</span> <span class="step-label">Complete</span></div>
     </div>
     <h1 class="checkout-heading">Secure Checkout</h1>
-    
+
     <div class="checkout-grid">
-      <!-- Left Column: Forms and Card Preview -->
       <div class="checkout-form-panel">
-        
+
         <!-- Interactive Card Preview -->
-        <div class="card-preview-section">
+        <div class="card-preview-section" aria-hidden="true">
           <div class="credit-card-3d" id="creditCard3D">
-            
-            <!-- Card Front -->
             <div class="card-face card-front">
               <div class="card-layer-bg"></div>
               <div class="card-header-row">
                 <span class="card-brand-logo">VELOCITY™</span>
                 <i data-lucide="cpu" class="card-chip-icon"></i>
               </div>
-              <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+              <div class="card-number-display tabular" id="cardNumDisplay">•••• •••• •••• ••••</div>
               <div class="card-footer-row">
                 <div class="card-holder-info">
                   <span class="card-label">Card Holder</span>
@@ -76,113 +76,129 @@
                 </div>
                 <div class="card-expiry-info">
                   <span class="card-label">Expires</span>
-                  <span class="card-val" id="cardExpiryDisplay">MM/YY</span>
+                  <span class="card-val tabular" id="cardExpiryDisplay">MM/YY</span>
                 </div>
               </div>
             </div>
 
-            <!-- Card Back -->
             <div class="card-face card-back">
               <div class="card-layer-bg"></div>
               <div class="card-magnetic-strip"></div>
               <div class="card-cvv-section">
-                <span class="card-label" style="text-align: right; margin-right: 15px; margin-bottom: 5px;">CVV</span>
+                <span class="card-label card-cvv-label">CVV</span>
                 <div class="card-signature-bar">
-                  <span class="card-cvv-display" id="cardCvvDisplay">•••</span>
+                  <span class="card-cvv-display tabular" id="cardCvvDisplay">•••</span>
                 </div>
               </div>
               <div class="card-back-brand">VELOCITY™ KINETIC GATEWAY</div>
             </div>
-
           </div>
         </div>
 
-        <form id="checkoutForm" onsubmit="submitCheckout(event)">
-          
-          <!-- Shipping Address -->
+        <div id="checkoutErrorSummary" class="checkout-error-banner" role="alert" hidden></div>
+
+        <form id="checkoutForm" method="post" action="/api/v1/orders" novalidate>
+          <!-- Honeypot -->
+          <div class="hp" aria-hidden="true">
+            <label for="checkoutCompany">Leave this empty</label>
+            <input id="checkoutCompany" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <div class="form-section">
-            <h3 class="form-section-title"><i data-lucide="truck"></i> 1. Delivery Information</h3>
+            <h2 class="form-section-title"><i data-lucide="truck"></i> 1. Delivery Information</h2>
             <div class="form-inputs-group">
               <div class="input-field full-width">
-                <input type="text" id="shipName" placeholder=" " required autocomplete="name">
+                <input type="text" id="shipName" name="customerName" placeholder=" " required autocomplete="name" aria-describedby="err-customerName">
                 <label for="shipName">Full Name</label>
+                <p id="err-customerName" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field half-width">
-                <input type="email" id="shipEmail" placeholder=" " required autocomplete="email">
+                <input type="email" id="shipEmail" name="customerEmail" placeholder=" " required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" aria-describedby="err-customerEmail">
                 <label for="shipEmail">Email Address</label>
+                <p id="err-customerEmail" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field half-width">
-                <input type="tel" id="shipPhone" placeholder=" " required autocomplete="tel">
+                <input type="tel" id="shipPhone" name="customerPhone" placeholder=" " required autocomplete="tel" inputmode="tel" aria-describedby="err-customerPhone">
                 <label for="shipPhone">Phone Number</label>
+                <p id="err-customerPhone" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field full-width">
-                <input type="text" id="shipAddress" placeholder=" " required autocomplete="street-address">
+                <input type="text" id="shipAddress" name="shippingAddress" placeholder=" " required autocomplete="shipping street-address" aria-describedby="err-shippingAddress">
                 <label for="shipAddress">Street Address</label>
+                <p id="err-shippingAddress" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field third-width">
-                <input type="text" id="shipCity" placeholder=" " required autocomplete="address-level2">
+                <input type="text" id="shipCity" name="shippingCity" placeholder=" " required autocomplete="shipping address-level2" aria-describedby="err-shippingCity">
                 <label for="shipCity">City</label>
+                <p id="err-shippingCity" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field third-width">
-                <input type="text" id="shipState" placeholder=" " required autocomplete="address-level1">
+                <input type="text" id="shipState" name="shippingState" placeholder=" " required autocomplete="shipping address-level1" aria-describedby="err-shippingState">
                 <label for="shipState">State</label>
+                <p id="err-shippingState" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field third-width">
-                <input type="text" id="shipZip" placeholder=" " required autocomplete="postal-code">
+                <input type="text" id="shipZip" name="shippingZip" placeholder=" " required autocomplete="shipping postal-code" inputmode="numeric" aria-describedby="err-shippingZip">
                 <label for="shipZip">Zip Code</label>
+                <p id="err-shippingZip" class="checkout-field-error" hidden></p>
               </div>
             </div>
           </div>
 
-          <!-- Payment details -->
           <div class="form-section">
-            <h3 class="form-section-title"><i data-lucide="credit-card"></i> 2. Secure Payment</h3>
+            <h2 class="form-section-title"><i data-lucide="credit-card"></i> 2. Payment Verification (Demo Gateway)</h2>
+            <p class="checkout-gateway-note">Simulated checkout gateway: card digits are validated and tokenized locally; only card brand and last 4 digits are transmitted.</p>
             <div class="form-inputs-group">
               <div class="input-field full-width">
-                <input type="text" id="cardNameInput" placeholder=" " required autocomplete="cc-name" oninput="updateCardHolder(this.value)">
+                <input type="text" id="cardNameInput" name="cardHolder" placeholder=" " required autocomplete="cc-name" aria-describedby="err-cardHolder">
                 <label for="cardNameInput">Cardholder Name</label>
+                <p id="err-cardHolder" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field full-width">
-                <input type="text" id="cardNumInput" placeholder=" " required autocomplete="cc-number" maxlength="19" oninput="updateCardNumber(this.value)">
+                <input type="text" id="cardNumInput" name="cardNumber" placeholder=" " required autocomplete="cc-number" inputmode="numeric" maxlength="19" aria-describedby="err-cardNumber">
                 <label for="cardNumInput">Card Number</label>
+                <p id="err-cardNumber" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field half-width">
-                <input type="text" id="cardExpiryInput" placeholder=" " required autocomplete="cc-exp" maxlength="5" oninput="updateCardExpiry(this.value)">
+                <input type="text" id="cardExpiryInput" name="cardExpiry" placeholder=" " required autocomplete="cc-exp" inputmode="numeric" maxlength="5" aria-describedby="err-cardExpiry">
                 <label for="cardExpiryInput">Expiry Date (MM/YY)</label>
+                <p id="err-cardExpiry" class="checkout-field-error" hidden></p>
               </div>
               <div class="input-field half-width">
-                <input type="password" id="cardCvvInput" placeholder=" " required autocomplete="cc-csc" maxlength="4" oninput="updateCardCvv(this.value)" onfocus="flipCard(true)" onblur="flipCard(false)">
-                <label for="cardCvvInput">CVV</label>
+                <input type="text" id="cardCvvInput" name="cardCvv" placeholder=" " required autocomplete="cc-csc" inputmode="numeric" maxlength="4" pattern="[0-9]{3,4}" aria-describedby="err-cardCvv">
+                <label for="cardCvvInput">Security Code (CVV)</label>
+                <p id="err-cardCvv" class="checkout-field-error" hidden></p>
               </div>
             </div>
           </div>
 
-          <button type="submit" class="btn-primary checkout-submit-btn" style="width: 100%; justify-content: center; height: 60px;">Complete Purchase <i data-lucide="shield-check" style="margin-left: 10px;"></i></button>
+          <button type="submit" id="checkoutSubmitBtn" class="btn-primary checkout-submit-btn">
+            <span>Complete Purchase</span>
+            <i data-lucide="shield-check" class="icon-xs"></i>
+          </button>
+          <p id="checkoutStatusLive" class="sr-only-status" role="status" aria-live="polite"></p>
         </form>
-
       </div>
 
-      <!-- Right Column: Order Summary -->
-      <div class="checkout-summary-panel">
-        <h3 class="summary-title">Order Summary</h3>
-        
-        <div class="checkout-summary-items" id="checkoutSummaryItems">
-          <!-- Dynamic checkout items -->
-        </div>
+      <aside class="checkout-summary-panel" aria-label="Order summary">
+        <h2 class="summary-title">Order Summary</h2>
+
+        <div class="checkout-summary-items" id="checkoutSummaryItems"></div>
 
         <div class="promo-code-container">
-          <input type="text" id="promoInput" placeholder="Enter coupon (VELOCITY20)" class="promo-input">
-          <button type="button" class="promo-btn" onclick="applyPromoCode()">Apply</button>
+          <label for="promoInput" class="visually-hidden">Promo coupon code</label>
+          <input type="text" id="promoInput" placeholder="Enter coupon (VELOCITY20)" class="promo-input" autocapitalize="characters">
+          <button type="button" class="promo-btn" id="applyPromoBtn">Apply</button>
         </div>
-        <div id="promoFeedback" class="promo-feedback"></div>
+        <div id="promoFeedback" class="promo-feedback" role="status" aria-live="polite"></div>
 
-        <div class="summary-breakdown-card">
+        <div class="summary-breakdown-card tabular">
           <div class="breakdown-row">
             <span>Subtotal</span>
             <span id="summarySubtotal">$0.00</span>
           </div>
-          <div class="breakdown-row text-success" id="promoRow" style="display: none;">
-            <span>Discount (20% Off)</span>
+          <div class="breakdown-row text-success" id="promoRow" hidden>
+            <span>Discount (<span id="promoPercentLabel">20</span>% Off)</span>
             <span id="summaryDiscount">-$0.00</span>
           </div>
           <div class="breakdown-row">
@@ -198,100 +214,77 @@
             <span id="summaryTotal">$0.00</span>
           </div>
         </div>
-        
+
         <div class="security-badge">
-          <i data-lucide="lock" style="width: 16px; height: 16px; margin-right: 8px;"></i>
-          <span>256-Bit SSL Encrypted Connection</span>
+          <i data-lucide="lock" class="icon-xs"></i>
+          <span>Server-Verified Pricing &amp; Inventory</span>
         </div>
-      </div>
+      </aside>
     </div>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
-        <a href="#" class="footer-logo">VELOCITY<span>™</span></a>
-        <p class="footer-desc">Fusing elite kinetics, generative architecture, and high-energy street styles into the future of sports performance.</p>
-        <div class="footer-socials">
-          <a class="footer-social-btn"><i data-lucide="twitter"></i></a>
-          <a class="footer-social-btn"><i data-lucide="instagram"></i></a>
-          <a class="footer-social-btn"><i data-lucide="youtube"></i></a>
-        </div>
+        <a href="index.html" class="footer-logo">VELOCITY<span>™</span></a>
+        <p class="footer-desc">Fusing elite kinetics, precision engineering, and modern athletic design into performance footwear.</p>
       </div>
-
       <div class="footer-col">
         <h4>Collection</h4>
         <ul class="footer-links">
           <li><a href="index.html#arrivals">New Arrivals</a></li>
           <li><a href="index.html#sport">Running Shoes</a></li>
           <li><a href="index.html#sport">Training Shoes</a></li>
-          <li><a href="index.html#sport">Street Wear</a></li>
         </ul>
       </div>
-
-      <div class="footer-col">
-        <h4>Velocity Club</h4>
-        <ul class="footer-links">
-          <li><a href="#">Join Club</a></li>
-          <li><a href="#">Member Rewards</a></li>
-          <li><a href="#">Virtual Coaching</a></li>
-          <li><a href="#">Brand Story</a></li>
-        </ul>
-      </div>
-
       <div class="footer-col">
         <h4>Support</h4>
         <ul class="footer-links">
-          <li><a href="#">Shipping FAQ</a></li>
-          <li><a href="#">Size Chart</a></li>
-          <li><a href="#">Contact Us</a></li>
-          <li><a href="#">Refund Policy</a></li>
+          <li><a href="index.html#newsletter">Join Club</a></li>
+          <li><a href="/admin/login">Operations Portal</a></li>
         </ul>
       </div>
     </div>
-
     <div class="footer-bottom">
-      <p>&copy; 2026 Velocity Inc. All rights reserved. Designed And Developed by TW Developers.</p>
-      <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms & Conditions</a>
-      </div>
+      <p>&copy; 2026 Velocity Footwear. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- Successful Order Modal -->
-  <div class="order-success-modal" id="orderSuccessModal">
+  <div class="order-success-modal" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="successOrderTitle" aria-hidden="true">
     <div class="success-card">
       <div class="success-checkmark-wrapper">
         <i data-lucide="check-circle-2" class="success-check-icon"></i>
       </div>
-      <h2 class="success-title">Order Confirmed!</h2>
-      <p class="success-subtitle">Thank you for joining the Speed Club. Your gear is preparing for takeoff.</p>
-      
-      <div class="receipt-panel">
+      <h2 class="success-title" id="successOrderTitle">Order Confirmed!</h2>
+      <p class="success-subtitle">Your order has been persisted and inventory reserved.</p>
+
+      <div class="receipt-panel tabular">
         <div class="receipt-row">
           <span class="receipt-label">Order Reference</span>
-          <span class="receipt-val" id="receiptOrderId">#VEL-938210</span>
+          <span class="receipt-val" id="receiptOrderId">#VEL-000000</span>
         </div>
         <div class="receipt-row">
           <span class="receipt-label">Estimated Delivery</span>
           <span class="receipt-val">3 - 5 Business Days</span>
         </div>
         <div class="receipt-row">
-          <span class="receipt-label">Carrier Partner</span>
-          <span class="receipt-val">Velocity Hyper-Logistics</span>
+          <span class="receipt-label">Payment Method</span>
+          <span class="receipt-val" id="receiptCardMeta">DemoCard •••• 0000</span>
         </div>
-        <div class="receipt-row" style="border: none; padding-top: 10px; margin-top: 10px; border-top: 1px dashed var(--color-gray-border);">
-          <span class="receipt-label" style="font-weight: 700;">Amount Debited</span>
-          <span class="receipt-val" id="receiptAmount" style="font-weight: 700; color: var(--color-accent-blue);">$0.00</span>
+        <div class="receipt-row receipt-row-total">
+          <span class="receipt-label">Amount Charged (Demo)</span>
+          <span class="receipt-val receipt-val-accent" id="receiptAmount">$0.00</span>
         </div>
       </div>
 
-      <button class="btn-primary" onclick="closeSuccessModal()" style="width: 100%; justify-content: center;">Continue Shopping <i data-lucide="shopping-bag" style="margin-left: 10px;"></i></button>
+      <button type="button" class="btn-primary receipt-done-btn" id="closeSuccessModalBtn">
+        Continue Shopping <i data-lucide="shopping-bag" class="icon-xs"></i>
+      </button>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

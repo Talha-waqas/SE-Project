@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign In | Velocity Operations</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body class="admin-auth-body">
+  <a href="#main" class="skip-link visually-hidden">Skip to sign-in form</a>
+
+  <main id="main" tabindex="-1" class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <a href="/" class="brand-wordmark">VELOCITY<span>.</span></a>
+        <span class="role-pill">Operations Console</span>
+      </div>
+
+      <h1 class="auth-title">Administrator Sign In</h1>
+      <p class="auth-subtitle">Authorized personnel only. Sessions are server-verified and audited.</p>
+
+      <div id="loginAlert" class="alert-banner" role="alert" hidden></div>
+
+      <form id="adminLoginForm" method="post" action="/api/v1/admin/auth/login" novalidate>
+        <div class="field">
+          <label for="adminEmail">Work Email</label>
+          <input
+            id="adminEmail"
+            name="email"
+            type="email"
+            autocomplete="username"
+            inputmode="email"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+            aria-describedby="adminEmailError"
+          >
+          <p id="adminEmailError" class="field-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <div class="password-input-wrap">
+            <input
+              id="adminPassword"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              aria-describedby="adminPasswordError"
+            >
+            <button type="button" id="togglePasswordBtn" class="icon-toggle-btn" aria-label="Show password" aria-pressed="false">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <p id="adminPasswordError" class="field-error" hidden></p>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">
+          <span>Sign In to Dashboard</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+        <p id="loginStatus" class="sr-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="auth-footer-links">
+        <a href="/">Return to Storefront</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/vendor/lucide.min.js" defer></script>
+  <script src="/admin-assets/admin.js" defer></script>
+</body>
+</html>

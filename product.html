@@ -5,272 +5,274 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Velocity™ | Velocity V-Max Fusion</title>
   <meta name="description" content="Experience high-propulsion performance with the Velocity V-Max Fusion sneaker. Engineered with supercritical bio-foams and double carbon-density plates.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="product-page">
+  <a href="#main" class="skip-link visually-hidden">Skip to product details</a>
 
-  <!-- Custom scroll progress bar -->
-  <div class="scroll-progress-container">
+  <div class="scroll-progress-container" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgress"></div>
   </div>
 
-  <!-- Preloader Screen -->
-  <div id="preloader">
+  <div id="preloader" aria-hidden="true">
     <div class="loader-logo">VELOCITY<span>™</span></div>
     <div class="loader-bar">
       <div class="loader-progress"></div>
     </div>
   </div>
 
-  <!-- Custom Cursor Elements -->
-  <div class="custom-cursor" id="customCursor"></div>
-  <div class="custom-cursor-follower" id="customCursorFollower"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+  <div class="custom-cursor-follower" id="customCursorFollower" aria-hidden="true"></div>
 
-  <!-- Header -->
   <header id="header">
     <a href="index.html" class="logo">VELOCITY<span>.</span></a>
-    
-    <ul class="nav-links">
-      <li><a href="index.html#hero" class="nav-link">Home</a></li>
-      <li><a href="index.html#arrivals" class="nav-link">New Arrivals</a></li>
-      <li><a href="index.html#tech" class="nav-link">Technology</a></li>
-      <li><a href="index.html#sport" class="nav-link">Shop by Sport</a></li>
-      <li><a href="index.html#limited" class="nav-link">V-Max Fusion</a></li>
-    </ul>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html#hero" class="nav-link">Home</a></li>
+        <li><a href="index.html#arrivals" class="nav-link">New Arrivals</a></li>
+        <li><a href="index.html#tech" class="nav-link">Technology</a></li>
+        <li><a href="index.html#sport" class="nav-link">Shop by Sport</a></li>
+        <li><a href="index.html#limited" class="nav-link">V-Max Fusion</a></li>
+      </ul>
+    </nav>
 
     <div class="header-actions">
-      <button class="header-action-btn" title="Search"><i data-lucide="search"></i></button>
-      <button class="header-action-btn" title="Wishlist"><i data-lucide="heart"></i></button>
-      <button class="header-action-btn" title="Cart" id="cartBtn">
+      <button type="button" class="header-action-btn" id="searchOpenBtn" title="Search catalog" aria-label="Search catalog"><i data-lucide="search"></i></button>
+      <button type="button" class="header-action-btn" id="wishlistOpenBtn" title="Wishlist" aria-label="Open wishlist"><i data-lucide="heart"></i><span class="cart-badge wishlist-badge is-hidden" id="wishlistCount">0</span></button>
+      <button type="button" class="header-action-btn" title="Shopping bag" aria-label="Open shopping bag" id="cartBtn">
         <i data-lucide="shopping-cart"></i>
         <span class="cart-badge" id="cartCount">0</span>
       </button>
-      <button class="header-action-btn" title="Account"><i data-lucide="user"></i></button>
-      <button class="btn-cta" onclick="location.href='index.html#arrivals'">Shop Now <i data-lucide="arrow-up-right"></i></button>
-      <button class="menu-toggle" id="menuToggle"><i data-lucide="menu"></i></button>
+      <button type="button" class="header-action-btn" id="accountOpenBtn" title="Track order" aria-label="Track order"><i data-lucide="user"></i></button>
+      <a href="index.html#arrivals" class="btn-cta">Shop Now <i data-lucide="arrow-up-right"></i></a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer"><i data-lucide="menu"></i></button>
     </div>
   </header>
 
-  <!-- Mobile Drawer Menu -->
-  <div class="mobile-nav-drawer" id="mobileDrawer">
-    <button class="mobile-nav-close" id="mobileClose"><i data-lucide="x" style="width: 32px; height: 32px;"></i></button>
+  <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="mobile-nav-close" id="mobileClose" aria-label="Close navigation menu"><i data-lucide="x" class="icon-lg"></i></button>
     <ul class="mobile-nav-links">
-      <li><a href="index.html#hero" onclick="toggleMobileMenu()">Home</a></li>
-      <li><a href="index.html#arrivals" onclick="toggleMobileMenu()">New Arrivals</a></li>
-      <li><a href="index.html#tech" onclick="toggleMobileMenu()">Technology</a></li>
-      <li><a href="index.html#sport" onclick="toggleMobileMenu()">Shop by Sport</a></li>
-      <li><a href="index.html#limited" onclick="toggleMobileMenu()">V-Max Fusion</a></li>
-      <li class="mobile-drawer-action"><a href="#" onclick="toggleMobileMenu()"><i data-lucide="search" style="display:inline-block; vertical-align:middle; width:24px; height:24px; margin-right:10px;"></i>Search</a></li>
-      <li class="mobile-drawer-action"><a href="#" onclick="toggleMobileMenu()"><i data-lucide="heart" style="display:inline-block; vertical-align:middle; width:24px; height:24px; margin-right:10px;"></i>Wishlist</a></li>
-      <li class="mobile-drawer-action"><a href="#" onclick="toggleMobileMenu()"><i data-lucide="user" style="display:inline-block; vertical-align:middle; width:24px; height:24px; margin-right:10px;"></i>Account</a></li>
+      <li><a href="index.html#hero" data-close-drawer>Home</a></li>
+      <li><a href="index.html#arrivals" data-close-drawer>New Arrivals</a></li>
+      <li><a href="index.html#tech" data-close-drawer>Technology</a></li>
+      <li><a href="index.html#sport" data-close-drawer>Shop by Sport</a></li>
+      <li><a href="index.html#limited" data-close-drawer>V-Max Fusion</a></li>
     </ul>
   </div>
 
-  <!-- Main Product Detail Container -->
-  <main class="product-detail-main">
-    <!-- Breadcrumbs -->
+  <main id="main" tabindex="-1" class="product-detail-main">
     <div class="breadcrumbs-container">
       <a href="index.html">Home</a>
       <span class="crumb-separator"><i data-lucide="chevron-right"></i></span>
-      <a href="index.html#arrivals">Performance Running</a>
+      <a href="index.html#arrivals" id="detailBreadcrumbCat">Performance Running</a>
       <span class="crumb-separator"><i data-lucide="chevron-right"></i></span>
-      <span class="crumb-active">Velocity V-Max Fusion</span>
+      <span class="crumb-active" id="detailBreadcrumbName">Velocity V-Max Fusion</span>
     </div>
 
-    <!-- Details Grid -->
     <div class="product-detail-grid">
-      
-      <!-- Left Column: Product Gallery -->
       <div class="product-gallery">
-        <div class="thumbnail-list">
-          <div class="thumbnail-item active" onclick="swapGalleryImage(this)">
-            <img src="assets/hero_sneaker.png" alt="Velocity V-Max Angle 1">
-          </div>
-          <div class="thumbnail-item" onclick="swapGalleryImage(this)">
-            <img src="assets/sneaker_1.png" alt="Velocity V-Max Angle 2">
-          </div>
-          <div class="thumbnail-item" onclick="swapGalleryImage(this)">
-            <img src="assets/sneaker_2.png" alt="Velocity V-Max Angle 3">
-          </div>
+        <div class="thumbnail-list" id="detailThumbnailList">
+          <button type="button" class="thumbnail-item active" data-thumb-btn>
+            <img src="assets/hero_sneaker.png" alt="Sneaker angle 1">
+          </button>
+          <button type="button" class="thumbnail-item" data-thumb-btn>
+            <img src="assets/sneaker_1.png" alt="Sneaker angle 2">
+          </button>
+          <button type="button" class="thumbnail-item" data-thumb-btn>
+            <img src="assets/sneaker_2.png" alt="Sneaker angle 3">
+          </button>
         </div>
         <div class="main-display-container">
-          <div class="gallery-glow"></div>
-          <img src="assets/hero_sneaker.png" alt="Velocity V-Max Fusion display" id="mainDisplayImg">
+          <div class="gallery-glow" aria-hidden="true"></div>
+          <img src="assets/hero_sneaker.png" alt="Velocity V-Max Fusion" id="mainDisplayImg">
         </div>
       </div>
 
-      <!-- Right Column: Info & Options -->
       <div class="product-info-panel">
-        <span class="product-tag-label">Limited Edition Release</span>
+        <span class="product-tag-label" id="detailProductBadge">Limited Edition Release</span>
         <h1 class="detail-product-title" id="detailProductTitle">Velocity V-Max Fusion</h1>
         <div class="rating-row">
-          <div class="stars-list">
-            <i data-lucide="star" style="fill: #ffb700; width: 18px; stroke: none;"></i>
-            <i data-lucide="star" style="fill: #ffb700; width: 18px; stroke: none;"></i>
-            <i data-lucide="star" style="fill: #ffb700; width: 18px; stroke: none;"></i>
-            <i data-lucide="star" style="fill: #ffb700; width: 18px; stroke: none;"></i>
-            <i data-lucide="star" style="fill: #ffb700; width: 18px; stroke: none;"></i>
+          <div class="stars-list" aria-label="Rated 5 out of 5">
+            <i data-lucide="star" class="star-filled"></i>
+            <i data-lucide="star" class="star-filled"></i>
+            <i data-lucide="star" class="star-filled"></i>
+            <i data-lucide="star" class="star-filled"></i>
+            <i data-lucide="star" class="star-filled"></i>
           </div>
-          <span class="reviews-count">(148 Athlete Reviews)</span>
+          <span class="reviews-count" id="detailStockLabel">In Stock</span>
         </div>
 
         <div class="detail-price-row">
-          <span class="detail-price" id="detailProductPrice">$245.00</span>
+          <span class="detail-price tabular" id="detailProductPrice">$245.00</span>
         </div>
 
-        <p class="detail-description">
-          Engineered for the absolute elite. Constructed using transparent monofilament mesh and our reactive gas-infused bio-foam midsole, combined with a double-density curved carbon plate to maximize kinetic conversion.
+        <p class="detail-description" id="detailProductDesc">
+          Engineered for high-output racing. Constructed using transparent monofilament mesh and our reactive gas-infused bio-foam midsole, combined with a double-density curved carbon plate.
         </p>
 
-        <!-- Color Selector -->
         <div class="option-selection-block">
           <span class="option-title">Select Edition Color: <span class="active-option-name" id="activeColorName">Stealth Matte Black</span></span>
-          <div class="color-options-row">
-            <button class="color-swatch-btn active" data-color-name="Stealth Matte Black" data-color-theme="black" data-main-asset="assets/hero_sneaker.png" data-thumb-1="assets/hero_sneaker.png" data-thumb-2="assets/sneaker_1.png" data-thumb-3="assets/sneaker_2.png" onclick="swapColorVariant(this)" style="background-color: #111;"></button>
-            <button class="color-swatch-btn" data-color-name="Volt Cyber Green" data-color-theme="green" data-main-asset="assets/sneaker_1.png" data-thumb-1="assets/sneaker_1.png" data-thumb-2="assets/hero_sneaker.png" data-thumb-3="assets/sneaker_2.png" onclick="swapColorVariant(this)" style="background-color: #ccff00;"></button>
-            <button class="color-swatch-btn" data-color-name="Electric Cyan Blue" data-color-theme="blue" data-main-asset="assets/sneaker_2.png" data-thumb-1="assets/sneaker_2.png" data-thumb-2="assets/sneaker_1.png" data-thumb-3="assets/hero_sneaker.png" onclick="swapColorVariant(this)" style="background-color: #00f5ff;"></button>
+          <div class="color-options-row" id="detailColorOptions">
+            <button type="button" class="color-swatch-btn active" aria-label="Stealth Matte Black"
+              data-color-name="Stealth Matte Black" data-color-theme="black"
+              data-main-asset="assets/hero_sneaker.png" data-thumb-1="assets/hero_sneaker.png"
+              data-thumb-2="assets/sneaker_1.png" data-thumb-3="assets/sneaker_2.png"
+              style="background-color: #111;"></button>
+            <button type="button" class="color-swatch-btn" aria-label="Volt Cyber Green"
+              data-color-name="Volt Cyber Green" data-color-theme="green"
+              data-main-asset="assets/sneaker_1.png" data-thumb-1="assets/sneaker_1.png"
+              data-thumb-2="assets/hero_sneaker.png" data-thumb-3="assets/sneaker_2.png"
+              style="background-color: #ccff00;"></button>
+            <button type="button" class="color-swatch-btn" aria-label="Electric Cyan Blue"
+              data-color-name="Electric Cyan Blue" data-color-theme="blue"
+              data-main-asset="assets/sneaker_2.png" data-thumb-1="assets/sneaker_2.png"
+              data-thumb-2="assets/sneaker_1.png" data-thumb-3="assets/hero_sneaker.png"
+              style="background-color: #00f5ff;"></button>
           </div>
         </div>
 
-        <!-- Size Selector -->
         <div class="option-selection-block">
           <span class="option-title">Select US Men Size</span>
-          <div class="size-options-grid">
-            <button class="size-swatch-btn" onclick="selectDetailSize(this)">8</button>
-            <button class="size-swatch-btn" onclick="selectDetailSize(this)">8.5</button>
-            <button class="size-swatch-btn active" onclick="selectDetailSize(this)">9</button>
-            <button class="size-swatch-btn" onclick="selectDetailSize(this)">9.5</button>
-            <button class="size-swatch-btn" onclick="selectDetailSize(this)">10</button>
-            <button class="size-swatch-btn" onclick="selectDetailSize(this)">10.5</button>
-            <button class="size-swatch-btn" onclick="selectDetailSize(this)">11</button>
-            <button class="size-swatch-btn" onclick="selectDetailSize(this)">12</button>
+          <div class="size-options-grid" id="detailSizeOptions">
+            <button type="button" class="size-swatch-btn" data-detail-size="8">8</button>
+            <button type="button" class="size-swatch-btn" data-detail-size="8.5">8.5</button>
+            <button type="button" class="size-swatch-btn active" data-detail-size="9">9</button>
+            <button type="button" class="size-swatch-btn" data-detail-size="9.5">9.5</button>
+            <button type="button" class="size-swatch-btn" data-detail-size="10">10</button>
+            <button type="button" class="size-swatch-btn" data-detail-size="10.5">10.5</button>
+            <button type="button" class="size-swatch-btn" data-detail-size="11">11</button>
+            <button type="button" class="size-swatch-btn" data-detail-size="12">12</button>
           </div>
         </div>
 
-        <!-- Quantity & Add to Cart CTA -->
         <div class="purchase-action-row">
           <div class="detail-qty-selector">
-            <button class="detail-qty-btn" onclick="adjustDetailQty(-1)">-</button>
-            <span class="detail-qty-val" id="detailQtyValue">1</span>
-            <button class="detail-qty-btn" onclick="adjustDetailQty(1)">+</button>
+            <button type="button" class="detail-qty-btn" id="detailQtyDec" aria-label="Decrease quantity">-</button>
+            <span class="detail-qty-val tabular" id="detailQtyValue">1</span>
+            <button type="button" class="detail-qty-btn" id="detailQtyInc" aria-label="Increase quantity">+</button>
           </div>
-          <button class="btn-primary detail-add-cart-btn" onclick="addDetailPageToCart()">Add to Speed Bag <i data-lucide="shopping-bag" style="margin-left: 10px;"></i></button>
-          <button class="detail-wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart" style="width: 22px; height: 22px;"></i></button>
+          <button type="button" class="btn-primary detail-add-cart-btn" id="detailAddToCartBtn">
+            Add to Speed Bag <i data-lucide="shopping-bag" class="icon-xs"></i>
+          </button>
+          <button type="button" class="detail-wishlist-btn" id="detailWishlistBtn" aria-label="Save to wishlist" aria-pressed="false">
+            <i data-lucide="heart" class="icon-sm"></i>
+          </button>
         </div>
 
-        <!-- Accordions -->
         <div class="detail-accordions-group">
-          <!-- Accordion item 1 -->
           <div class="accordion-item">
-            <button class="accordion-trigger active" onclick="toggleAccordion(this)">
+            <button type="button" class="accordion-trigger active" aria-expanded="true" aria-controls="accPanel1">
               <span>Kinetic Propulsion Technology</span>
               <i data-lucide="chevron-down" class="accordion-icon"></i>
             </button>
-            <div class="accordion-content" style="max-height: 200px;">
-              <p>Dual carbon-fiber plates embedded inside supercritical bio-foam allow massive shock absorption at the heel and extreme energy rebound at the forefoot. Provides up to 82% return efficiency.</p>
+            <div class="accordion-content open" id="accPanel1">
+              <div class="accordion-inner">
+                <p>Dual carbon-fiber plates embedded inside supercritical bio-foam provide controlled heel shock absorption and high-rebound toe-off efficiency.</p>
+              </div>
             </div>
           </div>
-          <!-- Accordion item 2 -->
+
           <div class="accordion-item">
-            <button class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span>Spec Sheet & Weight</span>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="accPanel2">
+              <span>Spec Sheet &amp; Weight</span>
               <i data-lucide="chevron-down" class="accordion-icon"></i>
             </button>
-            <div class="accordion-content">
-              <p>Weight: 180 grams (US Men 9). Drop: 8mm. Upper: Monofilament dynamic Cyber-Knit. Midsole: Gas-infused bio-polyurethane. Sole: Geometric mapped multi-grip rubber.</p>
+            <div class="accordion-content" id="accPanel2">
+              <div class="accordion-inner">
+                <p id="detailSpecsText">Weight: 180 grams (US Men 9). Drop: 8mm. Upper: Monofilament dynamic Cyber-Knit. Midsole: Gas-infused bio-polyurethane. Sole: Geometric mapped multi-grip rubber.</p>
+              </div>
             </div>
           </div>
-          <!-- Accordion item 3 -->
+
           <div class="accordion-item">
-            <button class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span>Premium Shipping & Care</span>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="accPanel3">
+              <span>Shipping &amp; Care</span>
               <i data-lucide="chevron-down" class="accordion-icon"></i>
             </button>
-            <div class="accordion-content">
-              <p>Velocity™ orders ship globally in premium 100% recycled structural boxes. Hand wash using cold water and mild detergent. Do not machine wash or expose to direct sunlight heat drying.</p>
+            <div class="accordion-content" id="accPanel3">
+              <div class="accordion-inner">
+                <p>Velocity™ orders ship in 100% recycled structural boxes. Hand wash using cold water and mild detergent; air dry away from direct heat.</p>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
     </div>
+
+    <section class="recommendations-section">
+      <div class="section-header">
+        <span class="section-tag">Complete Your Look</span>
+        <h2 class="section-title">Velocity Speed System</h2>
+      </div>
+
+      <div class="product-grid" id="recommendationGrid">
+        <article class="product-card" data-slug="aero-swift-pro">
+          <span class="product-card-badge">Bestseller</span>
+          <button type="button" class="wishlist-btn" data-wishlist-slug="aero-swift-pro" aria-label="Save Aero Swift Pro to wishlist" aria-pressed="false">
+            <i data-lucide="heart" class="icon-sm"></i>
+          </button>
+          <div class="product-img-wrapper">
+            <img src="assets/sneaker_2.png" alt="Aero Swift Pro" loading="lazy" width="320" height="240">
+          </div>
+          <div class="product-details">
+            <span class="product-category">Running / Performance</span>
+            <a href="product.html?slug=aero-swift-pro" class="product-title">Aero Swift Pro</a>
+            <div class="product-meta-row">
+              <span class="product-price tabular">$189.00</span>
+              <button type="button" class="add-to-cart-btn" data-add-slug="aero-swift-pro" aria-label="Add Aero Swift Pro to bag"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-slug="pulse-x-trainer">
+          <span class="product-card-badge neon">New</span>
+          <button type="button" class="wishlist-btn" data-wishlist-slug="pulse-x-trainer" aria-label="Save Pulse X Trainer to wishlist" aria-pressed="false">
+            <i data-lucide="heart" class="icon-sm"></i>
+          </button>
+          <div class="product-img-wrapper">
+            <img src="assets/sneaker_1.png" alt="Pulse X Trainer" loading="lazy" width="320" height="240">
+          </div>
+          <div class="product-details">
+            <span class="product-category">Gym / CrossFit</span>
+            <a href="product.html?slug=pulse-x-trainer" class="product-title">Pulse X Trainer</a>
+            <div class="product-meta-row">
+              <span class="product-price tabular">$159.00</span>
+              <button type="button" class="add-to-cart-btn" data-add-slug="pulse-x-trainer" aria-label="Add Pulse X Trainer to bag"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-slug="urban-grid-jogger">
+          <button type="button" class="wishlist-btn" data-wishlist-slug="urban-grid-jogger" aria-label="Save Urban Grid Jogger to wishlist" aria-pressed="false">
+            <i data-lucide="heart" class="icon-sm"></i>
+          </button>
+          <div class="product-img-wrapper">
+            <img src="assets/hero_sneaker.png" alt="Urban Grid Jogger" loading="lazy" width="320" height="240">
+          </div>
+          <div class="product-details">
+            <span class="product-category">Lifestyle / Streetwear</span>
+            <a href="product.html?slug=urban-grid-jogger" class="product-title">Urban Grid Jogger</a>
+            <div class="product-meta-row">
+              <span class="product-price tabular">$145.00</span>
+              <button type="button" class="add-to-cart-btn" data-add-slug="urban-grid-jogger" aria-label="Add Urban Grid Jogger to bag"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <!-- Complete Your Speed System (Recommendations) -->
-  <section class="recommendations-section">
-    <div class="section-header">
-      <span class="section-tag">Complete Your Look</span>
-      <h2 class="section-title">Velocity Speed System</h2>
-    </div>
-
-    <div class="product-grid">
-      <!-- Product 1 -->
-      <div class="product-card" data-category="running">
-        <span class="product-card-badge">Bestseller</span>
-        <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart" style="width: 18px; height: 18px;"></i></button>
-        <div class="product-img-wrapper">
-          <img src="assets/sneaker_2.png" alt="Aero Swift Runner">
-        </div>
-        <div class="product-details">
-          <span class="product-category">Running / Performance</span>
-          <a href="javascript:void(0)" class="product-title" onclick="openQuickView('Aero Swift Pro', '$189.00', 'assets/sneaker_2.png', 'Engineered with responsive aero-mesh and dynamic shock-absorbing heels. Perfect for breaking long-distance records.')">Aero Swift Pro</a>
-          <div class="product-meta-row">
-            <span class="product-price">$189.00</span>
-            <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 2 -->
-      <div class="product-card" data-category="training">
-        <span class="product-card-badge neon">New</span>
-        <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart" style="width: 18px; height: 18px;"></i></button>
-        <div class="product-img-wrapper">
-          <img src="assets/sneaker_1.png" alt="Pulse X Trainer">
-        </div>
-        <div class="product-details">
-          <span class="product-category">Gym / CrossFit</span>
-          <a href="javascript:void(0)" class="product-title" onclick="openQuickView('Pulse X Trainer', '$159.00', 'assets/sneaker_1.png', 'Features ultra-grip soles and a wide platform foundation for stability during heavy lifts.')">Pulse X Trainer</a>
-          <div class="product-meta-row">
-            <span class="product-price">$159.00</span>
-            <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 3 -->
-      <div class="product-card" data-category="lifestyle">
-        <button class="wishlist-btn" onclick="toggleWishlist(this)"><i data-lucide="heart" style="width: 18px; height: 18px;"></i></button>
-        <div class="product-img-wrapper">
-          <img src="assets/hero_sneaker.png" alt="Urban Grid Jogger">
-        </div>
-        <div class="product-details">
-          <span class="product-category">Lifestyle / Streetwear</span>
-          <a href="javascript:void(0)" class="product-title" onclick="openQuickView('Urban Grid Jogger', '$145.00', 'assets/hero_sneaker.png', 'A hybrid sneaker combining premium suede overlays with futuristic comfort. Designed for urban exploration.')">Urban Grid Jogger</a>
-          <div class="product-meta-row">
-            <span class="product-price">$145.00</span>
-            <button class="add-to-cart-btn" onclick="addToCart(this)"><i data-lucide="plus"></i></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
-        <a href="#" class="footer-logo">VELOCITY<span>™</span></a>
-        <p class="footer-desc">Fusing elite kinetics, generative architecture, and high-energy street styles into the future of sports performance.</p>
-        <div class="footer-socials">
-          <a class="footer-social-btn"><i data-lucide="twitter"></i></a>
-          <a class="footer-social-btn"><i data-lucide="instagram"></i></a>
-          <a class="footer-social-btn"><i data-lucide="youtube"></i></a>
-        </div>
+        <a href="index.html" class="footer-logo">VELOCITY<span>™</span></a>
+        <p class="footer-desc">Fusing elite kinetics, precision engineering, and modern athletic design into performance footwear.</p>
       </div>
-
       <div class="footer-col">
         <h4>Collection</h4>
         <ul class="footer-links">
@@ -280,101 +282,76 @@
           <li><a href="index.html#sport">Street Wear</a></li>
         </ul>
       </div>
-
       <div class="footer-col">
         <h4>Velocity Club</h4>
         <ul class="footer-links">
-          <li><a href="#">Join Club</a></li>
-          <li><a href="#">Member Rewards</a></li>
-          <li><a href="#">Virtual Coaching</a></li>
-          <li><a href="#">Brand Story</a></li>
+          <li><a href="index.html#newsletter">Join Club</a></li>
+          <li><a href="index.html#limited">V-Max Pre-Order</a></li>
+          <li><a href="/admin/login">Operations Portal</a></li>
         </ul>
       </div>
-
       <div class="footer-col">
         <h4>Support</h4>
         <ul class="footer-links">
-          <li><a href="#">Shipping FAQ</a></li>
-          <li><a href="#">Size Chart</a></li>
-          <li><a href="#">Contact Us</a></li>
-          <li><a href="#">Refund Policy</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="index.html#arrivals">Catalog</a></li>
         </ul>
       </div>
     </div>
-
     <div class="footer-bottom">
-      <p>&copy; 2026 Velocity Inc. All rights reserved. Designed And Developed by TW Developers.</p>
-      <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms & Conditions</a>
-      </div>
+      <p>&copy; 2026 Velocity Footwear. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Quick View Modal -->
-  <div class="quickview-modal" id="quickViewModal">
-    <div class="quickview-content">
-      <button class="quickview-close" onclick="closeQuickView()"><i data-lucide="x" style="width: 28px; height: 28px;"></i></button>
-      <div class="quickview-gallery">
-        <img src="" alt="Sneaker Image" id="quickViewImg">
-      </div>
-      <div class="quickview-info">
-        <h2 class="quickview-title" id="quickViewTitle">Sneaker Title</h2>
-        <span class="quickview-price" id="quickViewPrice">$180.00</span>
-        <p class="quickview-desc" id="quickViewDesc">Detailed description here.</p>
-        
-        <div class="size-selector">
-          <span class="size-title">Select US Men Size</span>
-          <div class="size-options">
-            <button class="size-btn" onclick="selectSize(this)">8</button>
-            <button class="size-btn active" onclick="selectSize(this)">9</button>
-            <button class="size-btn" onclick="selectSize(this)">10</button>
-            <button class="size-btn" onclick="selectSize(this)">11</button>
-          </div>
-        </div>
-
-        <div class="quickview-actions" style="margin-top: auto; display: flex; gap: 1rem; width: 100%;">
-          <button class="btn-primary" onclick="addToCart(); closeQuickView();" style="flex: 1; justify-content: center; padding: 1rem 1.5rem;">Add To Cart <i data-lucide="shopping-bag" style="margin-left: 10px;"></i></button>
-          <a href="product.html" class="btn-secondary" style="flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 1rem 1.5rem;">View Details <i data-lucide="arrow-right" style="margin-left: 10px;"></i></a>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Cart Sidebar Drawer -->
-  <div class="cart-overlay" id="cartOverlay"></div>
-  <div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+  <aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping bag" aria-hidden="true">
     <div class="cart-header">
       <h3>Your bag (<span id="cartCountTotal">0</span>)</h3>
-      <button class="cart-close" id="cartCloseBtn"><i data-lucide="x" style="width: 24px; height: 24px;"></i></button>
+      <button type="button" class="cart-close" id="cartCloseBtn" aria-label="Close shopping bag"><i data-lucide="x" class="icon-md"></i></button>
     </div>
-    
-    <div class="cart-items-list" id="cartItemsList">
-      <div class="cart-empty-state">
-        <i data-lucide="shopping-bag" style="width: 48px; height: 48px; stroke-width: 1.5; color: var(--color-gray-medium); margin-bottom: 1rem;"></i>
-        <p>Your bag is currently empty.</p>
-        <button class="btn-primary" style="margin-top: 1.5rem; padding: 0.8rem 1.8rem;" onclick="closeCart();">Continue Shopping</button>
-      </div>
-    </div>
-    
+    <div class="cart-items-list" id="cartItemsList"></div>
     <div class="cart-footer" id="cartFooter">
       <div class="cart-summary-row">
         <span>Subtotal</span>
-        <span id="cartSubtotal">$0.00</span>
+        <span id="cartSubtotal" class="tabular">$0.00</span>
       </div>
-      <div class="cart-summary-row" style="font-size: 0.9rem; color: var(--color-gray-medium); border: none; padding-top: 0; margin-bottom: 1.5rem;">
+      <div class="cart-summary-row cart-shipping-row">
         <span>Shipping</span>
         <span>FREE</span>
       </div>
-      <button class="btn-primary cart-checkout-btn" onclick="location.href='checkout.html'" style="width: 100%; justify-content: center;">Proceed to Checkout <i data-lucide="credit-card" style="margin-left: 10px;"></i></button>
+      <a href="checkout.html" class="btn-primary cart-checkout-btn">Proceed to Checkout <i data-lucide="credit-card" class="icon-xs"></i></a>
+    </div>
+  </aside>
+
+  <!-- Search & Utility Modals (shared with app.js) -->
+  <div class="utility-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle" aria-hidden="true">
+    <div class="utility-modal-card">
+      <div class="utility-modal-header">
+        <h2 id="searchModalTitle">Search Footwear</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="searchModal" aria-label="Close search"><i data-lucide="x"></i></button>
+      </div>
+      <div class="utility-search-bar">
+        <label for="catalogSearchInput" class="visually-hidden">Search sneakers</label>
+        <input id="catalogSearchInput" type="search" enterkeyhint="search" placeholder="Search V-Max, Aero Swift, Trail...">
+      </div>
+      <div id="catalogSearchResults" class="utility-results-list" aria-live="polite"></div>
     </div>
   </div>
 
-  <!-- Back to Top Button -->
-  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
-    <i data-lucide="arrow-up"></i>
-  </button>
+  <div class="utility-modal" id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishlistModalTitle" aria-hidden="true">
+    <div class="utility-modal-card">
+      <div class="utility-modal-header">
+        <h2 id="wishlistModalTitle">Saved Gear</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="wishlistModal" aria-label="Close wishlist"><i data-lucide="x"></i></button>
+      </div>
+      <div id="wishlistModalBody" class="utility-results-list"></div>
+    </div>
+  </div>
 
-  <script src="app.js"></script>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

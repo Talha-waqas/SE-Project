@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operations Dashboard | Velocity Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body class="admin-app-body">
+  <a href="#main" class="skip-link visually-hidden">Skip to dashboard content</a>
+
+  <div class="admin-shell" id="adminShell" hidden>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <a href="/" class="brand-wordmark">VELOCITY<span>.</span></a>
+        <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-view="products">
+          <i data-lucide="package"></i>
+          <span>Products</span>
+        </button>
+        <button type="button" class="nav-item" data-view="orders">
+          <i data-lucide="shopping-bag"></i>
+          <span>Orders</span>
+        </button>
+        <button type="button" class="nav-item" data-view="preorders">
+          <i data-lucide="zap"></i>
+          <span>Pre-Orders</span>
+        </button>
+        <button type="button" class="nav-item" data-view="engagement">
+          <i data-lucide="mail"></i>
+          <span>Subscribers &amp; Inbox</span>
+        </button>
+        <button type="button" class="nav-item super-admin-only" data-view="audit" hidden>
+          <i data-lucide="shield-check"></i>
+          <span>Audit Logs</span>
+        </button>
+        <button type="button" class="nav-item" data-view="security">
+          <i data-lucide="key-round"></i>
+          <span>Security &amp; Team</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-identity">
+          <div class="admin-identity-name" id="adminIdentityName">Loading...</div>
+          <div class="admin-identity-meta">
+            <span id="adminIdentityEmail">-</span>
+            <span class="role-pill" id="adminRoleBadge">-</span>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-secondary btn-full">
+          <i data-lucide="log-out"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="adminSidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <h1 class="topbar-title" id="viewHeading">Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="/" class="btn btn-ghost" target="_blank" rel="noopener">
+            <span>View Storefront</span>
+            <i data-lucide="external-link"></i>
+          </a>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1" class="admin-main">
+        <div id="globalToast" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Overview View -->
+        <section id="view-overview" class="admin-view">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="panel-grid">
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Order Pipeline</h2>
+              </div>
+              <div id="statusBreakdownList" class="status-breakdown"></div>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Recent Orders</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-jump-view="orders">View All</button>
+              </div>
+              <div id="recentOrdersTable" class="responsive-records"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Products CRUD View -->
+        <section id="view-products" class="admin-view" hidden>
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <label for="productSearchInput" class="visually-hidden">Search products</label>
+              <input id="productSearchInput" type="search" class="toolbar-input" placeholder="Search sneakers...">
+              <label for="productCategorySelect" class="visually-hidden">Filter by category</label>
+              <select id="productCategorySelect" class="toolbar-select">
+                <option value="all">All Categories</option>
+                <option value="running">Running</option>
+                <option value="training">Training</option>
+                <option value="lifestyle">Lifestyle</option>
+                <option value="limited">Limited</option>
+              </select>
+            </div>
+            <button type="button" id="newProductBtn" class="btn btn-primary editor-only" hidden>
+              <i data-lucide="plus"></i>
+              <span>Add Sneaker</span>
+            </button>
+          </div>
+          <div id="productsTableWrap" class="responsive-records"></div>
+        </section>
+
+        <!-- Orders View -->
+        <section id="view-orders" class="admin-view" hidden>
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <label for="orderSearchInput" class="visually-hidden">Search orders</label>
+              <input id="orderSearchInput" type="search" class="toolbar-input" placeholder="Search ref, customer, email...">
+              <label for="orderStatusSelect" class="visually-hidden">Filter order status</label>
+              <select id="orderStatusSelect" class="toolbar-select">
+                <option value="all">All Statuses</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div id="ordersTableWrap" class="responsive-records"></div>
+        </section>
+
+        <!-- Preorders View -->
+        <section id="view-preorders" class="admin-view" hidden>
+          <article class="panel-card">
+            <div class="panel-header">
+              <h2>V-Max Fusion Reservations</h2>
+            </div>
+            <div id="preordersTableWrap" class="responsive-records"></div>
+          </article>
+        </section>
+
+        <!-- Subscribers & Inquiries View -->
+        <section id="view-engagement" class="admin-view" hidden>
+          <div class="panel-grid">
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Newsletter Subscribers</h2>
+              </div>
+              <div id="subscribersTableWrap" class="responsive-records"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Support Inquiries</h2>
+              </div>
+              <div id="inquiriesTableWrap" class="responsive-records"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Audit Logs View (SUPER_ADMIN only) -->
+        <section id="view-audit" class="admin-view" hidden>
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <label for="auditActionInput" class="visually-hidden">Filter by action</label>
+              <input id="auditActionInput" type="search" class="toolbar-input" placeholder="Filter action (e.g. auth.login, product)...">
+            </div>
+          </div>
+          <div id="auditTableWrap" class="responsive-records"></div>
+        </section>
+
+        <!-- Security & Team View -->
+        <section id="view-security" class="admin-view" hidden>
+          <div class="panel-grid">
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Rotate Your Password</h2>
+              </div>
+              <form id="changePasswordForm" method="post" action="/api/v1/admin/auth/change-password" novalidate>
+                <div class="field">
+                  <label for="currentPasswordInput">Current Password</label>
+                  <input id="currentPasswordInput" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="field">
+                  <label for="newPasswordInput">New Password (min 12 characters)</label>
+                  <input id="newPasswordInput" type="password" autocomplete="new-password" minlength="12" required>
+                </div>
+                <p id="pwFormFeedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+                <button type="submit" class="btn btn-primary">Update Password</button>
+              </form>
+            </article>
+
+            <article class="panel-card super-admin-only" id="teamPanel" hidden>
+              <div class="panel-header">
+                <h2>Admin Operators</h2>
+              </div>
+              <div id="adminsListWrap" class="responsive-records"></div>
+              <form id="createAdminForm" class="stack-form" method="post" action="/api/v1/admin/admins" novalidate>
+                <h3>Provision New Operator</h3>
+                <div class="field">
+                  <label for="newAdminName">Full Name</label>
+                  <input id="newAdminName" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="newAdminEmail">Work Email</label>
+                  <input id="newAdminEmail" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="newAdminRole">Role</label>
+                  <select id="newAdminRole" required>
+                    <option value="VIEWER">VIEWER (Read Only)</option>
+                    <option value="EDITOR">EDITOR (Catalog CRUD)</option>
+                    <option value="OPERATOR">OPERATOR (Order Fulfillment)</option>
+                    <option value="SUPER_ADMIN">SUPER_ADMIN (Full Access)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="newAdminPassword">Initial Password (min 12 chars)</label>
+                  <input id="newAdminPassword" type="password" autocomplete="new-password" minlength="12" required>
+                </div>
+                <div class="field">
+                  <label for="newAdminConfirmPass">Your Password (Step-Up Verification)</label>
+                  <input id="newAdminConfirmPass" type="password" autocomplete="current-password" required>
+                </div>
+                <p id="createAdminFeedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+                <button type="submit" class="btn btn-primary">Create Admin Account</button>
+              </form>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Product Create/Edit Native Dialog -->
+  <dialog id="productDialog" class="admin-dialog" aria-labelledby="productDialogTitle">
+    <div class="dialog-header">
+      <h2 id="productDialogTitle">Add Sneaker</h2>
+      <button type="button" id="closeProductDialogBtn" class="icon-btn" aria-label="Close product dialog">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="productForm" method="post" action="/api/v1/admin/products" novalidate>
+      <input type="hidden" id="prodIdInput">
+      <input type="hidden" id="prodVersionInput">
+      <div class="dialog-grid">
+        <div class="field">
+          <label for="prodNameInput">Sneaker Name</label>
+          <input id="prodNameInput" type="text" required>
+        </div>
+        <div class="field">
+          <label for="prodSlugInput">URL Slug</label>
+          <input id="prodSlugInput" type="text" required>
+        </div>
+        <div class="field">
+          <label for="prodCategoryInput">Category</label>
+          <select id="prodCategoryInput" required>
+            <option value="running">Running</option>
+            <option value="training">Training</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="limited">Limited</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prodCategoryLabelInput">Category Display Label</label>
+          <input id="prodCategoryLabelInput" type="text" placeholder="e.g. Running / Performance" required>
+        </div>
+        <div class="field">
+          <label for="prodPriceInput">Price (USD)</label>
+          <input id="prodPriceInput" type="text" inputmode="decimal" placeholder="189.00" required>
+        </div>
+        <div class="field">
+          <label for="prodStockInput">Stock Count</label>
+          <input id="prodStockInput" type="text" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="prodImageSelect">Product Image Asset</label>
+          <select id="prodImageSelect" required>
+            <option value="assets/hero_sneaker.png">Stealth V-Max (assets/hero_sneaker.png)</option>
+            <option value="assets/sneaker_1.png">Volt Cyber (assets/sneaker_1.png)</option>
+            <option value="assets/sneaker_2.png">Electric Cyan (assets/sneaker_2.png)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prodBadgeInput">Badge (optional)</label>
+          <input id="prodBadgeInput" type="text" placeholder="Bestseller or New">
+        </div>
+        <div class="field field-span">
+          <label for="prodDescInput">Description</label>
+          <textarea id="prodDescInput" rows="3" required></textarea>
+        </div>
+      </div>
+      <p id="productFormFeedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelProductDialogBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="saveProductBtn" class="btn btn-primary">Save Sneaker</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Step-Up Delete Confirmation Native Dialog -->
+  <dialog id="confirmDeleteDialog" class="admin-dialog" aria-labelledby="deleteDialogTitle">
+    <div class="dialog-header">
+      <h2 id="deleteDialogTitle">Confirm Product Removal</h2>
+      <button type="button" id="closeDeleteDialogBtn" class="icon-btn" aria-label="Close confirmation dialog">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="deleteConfirmForm" method="post" action="/api/v1/admin/products" novalidate>
+      <p id="deleteDialogText" class="dialog-copy"></p>
+      <div class="field">
+        <label for="deleteStepUpPassword">Confirm Your Password</label>
+        <input id="deleteStepUpPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <p id="deleteFormFeedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-danger">Delete Sneaker</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/assets/vendor/lucide.min.js" defer></script>
+  <script src="/admin-assets/admin.js" defer></script>
+</body>
+</html>
