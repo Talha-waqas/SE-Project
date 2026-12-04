@@ -19,8 +19,8 @@ _ARGON2_HASHER = PasswordHasher(
     salt_len=16,
 )
 
-# Precomputed dummy Argon2id hash for constant-time missing-user verification
-_DUMMY_ARGON2_HASH = _ARGON2_HASHER.hash("Velocity!TimingGuard#9921")
+# Lazily initialized Argon2id hash for constant-time missing-user verification
+_DUMMY_ARGON2_HASH: str | None = None
 
 ADMIN_ROLES = ("SUPER_ADMIN", "EDITOR", "OPERATOR", "VIEWER")
 
@@ -42,7 +42,10 @@ def verify_secret_credential(stored_hash: str, candidate: str) -> bool:
 
 def dummy_credential_verify(candidate: str) -> None:
     """Execute a full Argon2id verification against a dummy hash to prevent user-enumeration timing leaks."""
+    global _DUMMY_ARGON2_HASH
     try:
+        if _DUMMY_ARGON2_HASH is None:
+            _DUMMY_ARGON2_HASH = _ARGON2_HASHER.hash("Velocity!TimingGuard#9921")
         _ARGON2_HASHER.verify(_DUMMY_ARGON2_HASH, candidate or "dummy")
     except Exception:
         pass

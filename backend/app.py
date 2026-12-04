@@ -29,9 +29,9 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     app = Flask(
         __name__,
         template_folder=str(Path(__file__).resolve().parent / "templates"),
-        static_folder=str(Path(__file__).resolve().parent / "static"),
-        static_url_path="/admin-assets",
+        static_folder=None,
     )
+    admin_static_dir = Path(__file__).resolve().parent / "static"
     app.config["VELOCITY_SETTINGS"] = settings
     app.config["MAX_CONTENT_LENGTH"] = settings.max_content_length
     app.config["TESTING"] = settings.testing
@@ -228,6 +228,10 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     @app.get("/assets/<path:filename>")
     def storefront_assets(filename: str):
         return send_from_directory(str(project_root / "assets"), filename)
+
+    @app.get("/admin-assets/<path:filename>")
+    def admin_assets(filename: str):
+        return send_from_directory(str(admin_static_dir), filename)
 
     # --- Admin Dashboard Pages ---
     @app.get("/admin/login")
