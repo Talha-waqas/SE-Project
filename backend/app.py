@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -16,7 +17,8 @@ from backend.core.config import Settings, load_settings
 from backend.core.errors import AppError, build_error_payload
 from backend.core.logging import configure_logging
 from backend.core.security import generate_opaque_token
-from backend.data.db import create_connection, init_schema
+from backend.data.db import create_connection, init_schema, transaction
+from backend.data.repositories import AdminRepository
 from backend.data.seed import seed_initial_data
 
 
@@ -41,6 +43,19 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     seed_conn = create_connection(settings.database_path)
     try:
         seed_initial_data(seed_conn)
+        boot_email = (os.environ.get("ADMIN_INITIAL_EMAIL") or "").strip().lower()
+        boot_hash = (os.environ.get("ADMIN_INITIAL_PASSWORD_HASH") or "").strip()
+        if boot_email and "@" in boot_email and boot_hash.startswith("$argon2id$"):
+            admin_repo = AdminRepository()
+            if not admin_repo.find_by_email(seed_conn, boot_email):
+                with transaction(seed_conn):
+                    admin_repo.create_admin(
+                        seed_conn,
+                        email=boot_email,
+                        full_name="Velocity Super Admin",
+                        password_hash=boot_hash,
+                        role="SUPER_ADMIN",
+                    )
     finally:
         seed_conn.close()
 

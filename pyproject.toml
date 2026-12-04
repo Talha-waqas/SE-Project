@@ -1,0 +1,13 @@
+[project]
+name = "velocity-footwear"
+version = "1.0.0"
+description = "Velocity athletic footwear storefront and Flask operations backend"
+requires-python = ">=3.11"
+dependencies = [
+    "Flask==3.1.3",
+    "Werkzeug==3.1.9",
+    "argon2-cffi==25.1.0",
+]
+
+[tool.vercel]
+entrypoint = "backend.wsgi:app"

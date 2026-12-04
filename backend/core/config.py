@@ -76,7 +76,9 @@ def load_settings(
         return os.environ.get(key, default)
 
     testing = bool(overrides.get("TESTING", False))
-    app_env = (get_val("APP_ENV", "test" if testing else "development") or "development").lower()
+    is_vercel = not testing and (os.environ.get("VERCEL") == "1" or bool(os.environ.get("VERCEL_URL")))
+    default_env = "test" if testing else ("production" if is_vercel else "development")
+    app_env = (get_val("APP_ENV", default_env) or default_env).lower()
     if app_env not in {"development", "test", "production"}:
         raise ConfigurationError("APP_ENV must be one of: development, test, production.")
 
@@ -91,13 +93,22 @@ def load_settings(
             "Set a strong random SESSION_SECRET in .env (e.g. `python -c \"import secrets; print(secrets.token_hex(32))\"`)."
         )
 
-    raw_db_path = get_val("DATABASE_PATH", "instance/velocity.db") or "instance/velocity.db"
+    default_db_path = "/tmp/velocity.db" if is_vercel else "instance/velocity.db"
+    raw_db_path = get_val("DATABASE_PATH", default_db_path) or default_db_path
     db_path = Path(raw_db_path)
     if not db_path.is_absolute():
         db_path = (root / db_path).resolve()
 
     raw_origins = get_val("APP_ORIGIN", "http://127.0.0.1:5000,http://localhost:5000") or ""
-    allowed_origins = tuple(o.strip().rstrip("/") for o in raw_origins.split(",") if o.strip())
+    origins_list = [o.strip().rstrip("/") for o in raw_origins.split(",") if o.strip()]
+    if is_vercel:
+        for env_host_key in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL"):
+            host_val = (os.environ.get(env_host_key) or "").strip().rstrip("/")
+            if host_val:
+                origin_url = host_val if host_val.startswith("http") else f"https://{host_val}"
+                if origin_url not in origins_list:
+                    origins_list.append(origin_url)
+    allowed_origins = tuple(origins_list)
     if not allowed_origins:
         raise ConfigurationError("APP_ORIGIN must specify at least one valid origin.")
 

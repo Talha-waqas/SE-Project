@@ -12,6 +12,20 @@ def test_fail_closed_missing_session_secret(tmp_path):
         load_settings(project_root=tmp_path, overrides={"TESTING": True, "SESSION_SECRET": "too-short"})
 
 
+def test_vercel_env_defaults_to_tmp_db_and_vercel_origin(monkeypatch, tmp_path):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("VERCEL_URL", "se-project-demo.vercel.app")
+    settings = load_settings(
+        project_root=tmp_path,
+        overrides={"SESSION_SECRET": "a" * 32},
+    )
+    assert settings.app_env == "production"
+    assert settings.cookie_secure is True
+    assert settings.database_path.name == "velocity.db"
+    assert "tmp" in str(settings.database_path).lower()
+    assert "https://se-project-demo.vercel.app" in settings.allowed_origins
+
+
 def test_security_headers_and_csp_present(client):
     for route in ("/", "/admin/login", "/healthz"):
         res = client.get(route)
